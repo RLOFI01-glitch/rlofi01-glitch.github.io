@@ -32,14 +32,23 @@ const firebaseConfig = {
   measurementId: "G-XLLJVQLZ0E"
 };
 
-// তোমার মূল অ্যাডমিন জিমেইল
+// তোমার একমাত্র অ্যাডমিন জিমেইল
 const ADMIN_EMAIL = "lofisong001111@gmail.com";
+
+// ডিফল্ট ব্যানার ও লোগো (পরে Admin Panel থেকে যখন খুশি বদলাতে পারবে)
+const DEFAULT_SITE = {
+  title: "R LOFI 01",
+  bio: "Original Songs, Lofi Music & Romantic Vibes",
+  banner: "./banner_1795033635146_727.png",
+  logo: "./profile_1795033963679_648.png"
+};
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 
+// DOM Elements
 const loginBtn = document.getElementById("loginBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 const adminBtn = document.getElementById("adminBtn");
@@ -48,9 +57,23 @@ const userAvatar = document.getElementById("userAvatar");
 const songGrid = document.getElementById("songGrid");
 const tabs = document.querySelectorAll(".tab");
 
+const headerLogo = document.getElementById("headerLogo");
+const headerTitle = document.getElementById("headerTitle");
+const heroBannerImg = document.getElementById("heroBannerImg");
+const heroLogoImg = document.getElementById("heroLogoImg");
+const heroTitle = document.getElementById("heroTitle");
+const heroBio = document.getElementById("heroBio");
+const siteFavicon = document.getElementById("siteFavicon");
+
 const adminModal = document.getElementById("adminModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
+const modalTabs = document.querySelectorAll(".modal-tab");
 const songForm = document.getElementById("songForm");
+const siteForm = document.getElementById("siteForm");
+
+const timerBtn = document.getElementById("timerBtn");
+const timerMenu = document.getElementById("timerMenu");
+const timerBadge = document.getElementById("timerBadge");
 
 const ytBox = document.getElementById("ytBox");
 const ytFrame = document.getElementById("ytFrame");
@@ -64,11 +87,14 @@ const playPauseBtn = document.getElementById("playPauseBtn");
 const playIcon = document.getElementById("playIcon");
 const pauseIcon = document.getElementById("pauseIcon");
 
+let siteConfig = { ...DEFAULT_SITE };
 let songs = [];
 let currentUser = null;
 let favorites = [];
 let history = [];
 let activeTab = "all";
+let sleepTimerId = null;
+let sleepEndTime = null;
 
 function isAdmin() {
   return currentUser && currentUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
@@ -78,6 +104,41 @@ function getYouTubeId(url) {
   if (!url) return "";
   const match = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
   return match ? match[1] : "";
+}
+
+function applySiteConfig() {
+  document.title = siteConfig.title || DEFAULT_SITE.title;
+  headerTitle.textContent = siteConfig.title || DEFAULT_SITE.title;
+  heroTitle.textContent = siteConfig.title || DEFAULT_SITE.title;
+  heroBio.textContent = siteConfig.bio || DEFAULT_SITE.bio;
+
+  const bannerUrl = siteConfig.banner || DEFAULT_SITE.banner;
+  const logoUrl = siteConfig.logo || DEFAULT_SITE.logo;
+
+  heroBannerImg.src = bannerUrl;
+  headerLogo.src = logoUrl;
+  heroLogoImg.src = logoUrl;
+  siteFavicon.href = logoUrl;
+  if (!audio.src && ytBox.classList.contains("hidden")) {
+    playerCover.src = logoUrl;
+  }
+
+  document.getElementById("siteTitleInput").value = siteConfig.title || "";
+  document.getElementById("siteBioInput").value = siteConfig.bio || "";
+  document.getElementById("siteBannerInput").value = siteConfig.banner || "";
+  document.getElementById("siteLogoInput").value = siteConfig.logo || "";
+}
+
+async function loadSiteConfig() {
+  try {
+    const snap = await getDoc(doc(db, "settings", "site"));
+    if (snap.exists()) {
+      siteConfig = { ...DEFAULT_SITE, ...snap.data() };
+    }
+  } catch (e) {
+    siteConfig = { ...DEFAULT_SITE };
+  }
+  applySiteConfig();
 }
 
 async function loadSongs() {
@@ -115,7 +176,7 @@ async function ensureUserDoc(user) {
 
 async function toggleFavorite(songId) {
   if (!currentUser) {
-    alert("Please sign in with Google to save favorites.");
+    alert("Favorites সেভ করতে Google দিয়ে Sign in করো।");
     return;
   }
   const ref = doc(db, "users", currentUser.uid);
@@ -137,10 +198,17 @@ async function deleteSong(songId) {
   renderSongs();
 }
 
+function stopAllPlayback() {
+  audio.pause();
+  updatePlayIcons(false);
+  ytBox.classList.add("hidden");
+  ytFrame.src = "";
+}
+
 async function playSong(song) {
-  playerCover.src = song.cover || "";
+  playerCover.src = song.cover || siteConfig.logo || DEFAULT_SITE.logo;
   playerTitle.textContent = song.title;
-  playerArtist.textContent = song.artist || "R LOFI 01";
+  playerArtist.textContent = song.artist || siteConfig.title || "R LOFI 01";
 
   const ytId = getYouTubeId(song.youtubeUrl);
 
@@ -171,6 +239,35 @@ function updatePlayIcons(isPlaying) {
   pauseIcon.classList.toggle("hidden", !isPlaying);
 }
 
+function setSleepTimer(minutes) {
+  if (sleepTimerId) {
+    clearInterval(sleepTimerId);
+    sleepTimerId = null;
+  }
+  sleepEndTime = null;
+  timerBadge.classList.add("hidden");
+  timerMenu.classList.add("hidden");
+
+  if (!minutes || minutes <= 0) return;
+
+  sleepEndTime = Date.now() + minutes * 60 * 1000;
+  timerBadge.textContent = `${minutes}m`;
+  timerBadge.classList.remove("hidden");
+
+  sleepTimerId = setInterval(() => {
+    const remainingMs = sleepEndTime - Date.now();
+    if (remainingMs <= 0) {
+      stopAllPlayback();
+      clearInterval(sleepTimerId);
+      sleepTimerId = null;
+      timerBadge.classList.add("hidden");
+    } else {
+      const mins = Math.ceil(remainingMs / 60000);
+      timerBadge.textContent = `${mins}m`;
+    }
+  }, 15000);
+}
+
 function renderSongs() {
   let list = songs;
   if (activeTab === "favorites") {
@@ -183,8 +280,8 @@ function renderSongs() {
   if (!list.length) {
     const msg =
       activeTab === "all"
-        ? "এখনো কোনো গান যোগ করা হয়নি। ওপরে '+ Add Song' বাটনে চাপো।"
-        : "No songs found here yet.";
+        ? "এখনো কোনো গান যোগ করা হয়নি।"
+        : "এখানে এখনো কোনো গান নেই।";
     songGrid.innerHTML = `<div class="empty glass">${msg}</div>`;
     return;
   }
@@ -194,10 +291,10 @@ function renderSongs() {
     const card = document.createElement("div");
     card.className = "card glass";
     card.innerHTML = `
-      <img class="cover" src="${song.cover || ""}" alt="${song.title}" />
+      <img class="cover" src="${song.cover || siteConfig.logo || DEFAULT_SITE.logo}" alt="${song.title}" />
       <div>
         <div class="song-title">${song.title}</div>
-        <div class="song-artist">${song.artist || "R LOFI 01"}</div>
+        <div class="song-artist">${song.artist || siteConfig.title || "R LOFI 01"}</div>
       </div>
       <div class="card-actions">
         <button class="btn play-btn">Play</button>
@@ -220,20 +317,26 @@ function renderSongs() {
   });
 }
 
-// Admin Modal Events
+// Admin Panel Tabs & Events
 adminBtn.addEventListener("click", () => adminModal.classList.remove("hidden"));
 closeModalBtn.addEventListener("click", () => adminModal.classList.add("hidden"));
-closeYtBtn.addEventListener("click", () => {
-  ytBox.classList.add("hidden");
-  ytFrame.src = "";
+modalTabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    modalTabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    const target = tab.dataset.adminTab;
+    songForm.classList.toggle("hidden", target !== "song");
+    siteForm.classList.toggle("hidden", target !== "site");
+  });
 });
 
+// Save New Song
 songForm.addEventListener("submit", async e => {
   e.preventDefault();
   if (!isAdmin()) return;
 
   const title = document.getElementById("songTitleInput").value.trim();
-  const artist = document.getElementById("songArtistInput").value.trim() || "R LOFI 01";
+  const artist = document.getElementById("songArtistInput").value.trim() || siteConfig.title || "R LOFI 01";
   let cover = document.getElementById("songCoverInput").value.trim();
   const youtubeUrl = document.getElementById("songYoutubeInput").value.trim();
   const audioUrl = document.getElementById("songAudioInput").value.trim();
@@ -243,7 +346,6 @@ songForm.addEventListener("submit", async e => {
     return;
   }
 
-  // ছবির লিংক না দিলে YouTube থেকে অটো থাম্বনেইল নেবে
   const ytId = getYouTubeId(youtubeUrl);
   if (!cover && ytId) {
     cover = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
@@ -263,7 +365,7 @@ songForm.addEventListener("submit", async e => {
       createdAt: Date.now()
     });
     songForm.reset();
-    document.getElementById("songArtistInput").value = "R LOFI 01";
+    document.getElementById("songArtistInput").value = siteConfig.title || "R LOFI 01";
     adminModal.classList.add("hidden");
     await loadSongs();
   } catch (err) {
@@ -274,6 +376,48 @@ songForm.addEventListener("submit", async e => {
   }
 });
 
+// Update Site Info (Banner, Logo, Title, Bio)
+siteForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!isAdmin()) return;
+
+  const btn = document.getElementById("saveSiteBtn");
+  btn.textContent = "Updating...";
+  btn.disabled = true;
+
+  const updated = {
+    title: document.getElementById("siteTitleInput").value.trim() || DEFAULT_SITE.title,
+    bio: document.getElementById("siteBioInput").value.trim(),
+    banner: document.getElementById("siteBannerInput").value.trim(),
+    logo: document.getElementById("siteLogoInput").value.trim()
+  };
+
+  try {
+    await setDoc(doc(db, "settings", "site"), updated, { merge: true });
+    siteConfig = { ...siteConfig, ...updated };
+    applySiteConfig();
+    adminModal.classList.add("hidden");
+  } catch (err) {
+    alert("আপডেট করতে সমস্যা হয়েছে: " + err.message);
+  } finally {
+    btn.textContent = "Update Site Info";
+    btn.disabled = false;
+  }
+});
+
+// Sleep Timer Events
+timerBtn.addEventListener("click", () => timerMenu.classList.toggle("hidden"));
+timerMenu.querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", () => setSleepTimer(Number(btn.dataset.min)));
+});
+
+// YouTube Close
+closeYtBtn.addEventListener("click", () => {
+  ytBox.classList.add("hidden");
+  ytFrame.src = "";
+});
+
+// Auth Events
 loginBtn.addEventListener("click", () => signInWithPopup(auth, provider));
 logoutBtn.addEventListener("click", () => signOut(auth));
 
@@ -304,7 +448,7 @@ onAuthStateChanged(auth, async user => {
   if (user) {
     loginBtn.classList.add("hidden");
     userBox.classList.remove("hidden");
-    userAvatar.src = user.photoURL || "";
+    userAvatar.src = user.photoURL || siteConfig.logo || DEFAULT_SITE.logo;
     adminBtn.classList.toggle("hidden", !isAdmin());
     await ensureUserDoc(user);
   } else {
@@ -317,5 +461,7 @@ onAuthStateChanged(auth, async user => {
   }
 });
 
+loadSiteConfig();
 loadSongs();
+
 
