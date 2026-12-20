@@ -2,833 +2,240 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#07070d" />
-  <title>R LOFI 01 | Official Music</title>
-  <link rel="manifest" href="manifest.json" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R LOFI 01</title>
   <style>
     :root {
-      --bg: #07070d;
-      --galaxy-1: rgba(168, 85, 247, 0.18);
-      --galaxy-2: rgba(59, 130, 246, 0.14);
-      --card: rgba(18, 16, 32, 0.78);
-      --border: rgba(168, 85, 247, 0.32);
+      --bg: #08080c;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
       --accent: #a855f7;
-      --accent-glow: rgba(168, 85, 247, 0.55);
-      --text: #ffffff;
-      --muted: #94a3b8;
-      --icon-size: 20px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
 
     body {
-      font-family: 'Outfit', sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 15%, var(--galaxy-1), transparent 45%),
-        radial-gradient(circle at 85% 35%, var(--galaxy-2), transparent 50%),
-        radial-gradient(circle at 50% 80%, rgba(139, 92, 246, 0.14), transparent 55%);
-      background-attachment: fixed;
+      background: radial-gradient(circle at top right, #1e1033, var(--bg) 55%);
       color: var(--text);
-      padding-bottom: 155px;
-      overflow-x: hidden;
+      min-height: 100vh;
+      padding-bottom: 100px;
     }
 
-    /* Top Glass Header */
-    .top-nav {
-      position: sticky; top: 0; z-index: 50;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(7, 7, 13, 0.88);
+    .glass {
+      background: var(--glass);
       backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
     }
 
-    .brand-left { display: flex; align-items: center; gap: 10px; }
-    .brand-left img {
-      width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
-      border: 1.5px solid var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-    }
-    .brand-left span { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
-
-    .yt-pill-top {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(168, 85, 247, 0.12);
-      border: 1px solid var(--accent);
-      color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 600;
-      box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
     }
 
-    /* Hero Banner */
-    .hero-section {
-      position: relative; padding: 36px 20px 30px; text-align: center;
-      background-size: cover; background-position: center;
-      border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
     }
 
-    .hero-avatar {
-      width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
-      border: 2.5px solid var(--accent);
-      box-shadow: 0 0 28px var(--accent-glow);
-      margin-bottom: 14px;
-    }
+    .auth-area { display: flex; align-items: center; gap: 10px; }
 
-    .hero-title {
-      font-size: 28px; font-weight: 800; letter-spacing: 1px;
-      text-shadow: 0 0 22px rgba(168, 85, 247, 0.5);
-    }
-
-    .hero-tagline {
-      font-size: 11px; letter-spacing: 3.2px; color: #e2e8f0;
-      margin-top: 6px; font-weight: 600;
-    }
-
-    .hero-bio {
-      font-size: 13px; color: #cbd5e1;
-      max-width: 400px; margin: 10px auto 20px; line-height: 1.5;
-    }
-
-    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-
-    .btn-glow-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 22px; border-radius: 999px; border: none;
-      background: linear-gradient(135deg, var(--accent), #7e22ce);
-      color: #fff; font-family: inherit; font-weight: 600; font-size: 13.5px;
-      box-shadow: 0 0 22px var(--accent-glow); cursor: pointer;
-    }
-
-    .btn-glow-yt {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 11px 22px; border-radius: 999px;
-      background: #ef4444; color: #fff; font-weight: 600; font-size: 13.5px;
-      text-decoration: none; box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
-    }
-
-    /* Main Container */
-    .container { max-width: 560px; margin: 0 auto; padding: 20px 15px; }
-
-    .section-head { margin-bottom: 14px; }
-    .section-head h2 { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .section-head p { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-    /* Search Box */
-    .search-box {
-      display: none; align-items: center; gap: 10px;
-      background: var(--card); border: 1px solid var(--border);
-      padding: 11px 15px; border-radius: 16px; margin-bottom: 14px;
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.15);
-    }
-    .search-box input {
-      width: 100%; background: transparent; border: none; outline: none;
-      color: #fff; font-family: inherit; font-size: 14px;
-    }
-
-    /* Mood Filter Pills */
-    .mood-bar {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px;
-      scrollbar-width: none;
-    }
-    .mood-bar::-webkit-scrollbar { display: none; }
-    .pill-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 16px; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04); color: #cbd5e1;
-      font-family: inherit; font-size: 12.5px; font-weight: 500;
-      cursor: pointer; white-space: nowrap; transition: 0.2s;
-    }
-    .pill-btn.active {
-      background: var(--accent); border-color: var(--accent);
-      color: #fff; font-weight: 600; box-shadow: 0 0 16px var(--accent-glow);
-    }
-
-    /* Library Folders Grid */
-    .library-view { display: none; margin-bottom: 18px; }
-    .lib-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .lib-header h3 { font-size: 16px; font-weight: 700; color: #f3e8ff; }
-    .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .folder-card {
-      background: linear-gradient(145deg, rgba(28, 20, 52, 0.85), rgba(12, 11, 24, 0.92));
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      border-radius: 18px; overflow: hidden; cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-    }
-    .folder-thumb {
-      width: 100%; aspect-ratio: 16 / 10; background: #17142e;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-    .folder-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .folder-meta { padding: 10px 12px; }
-    .folder-meta h4 { font-size: 13.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .folder-meta span { font-size: 11px; color: var(--muted); }
-
-    /* Premium Galaxy Song Card (Exact Reference Layout) */
-    .tracks-grid { display: flex; flex-direction: column; gap: 20px; }
-
-    .galaxy-song-card {
-      background: linear-gradient(155deg, rgba(24, 18, 44, 0.88), rgba(10, 10, 20, 0.96));
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      border-radius: 24px;
-      padding: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(168, 85, 247, 0.08);
-      transition: 0.25s;
-    }
-    .galaxy-song-card.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 30px rgba(168, 85, 247, 0.42), inset 0 0 28px rgba(168, 85, 247, 0.14);
-    }
-
-    .thumb-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 16px;
-      background: #131126;
-      overflow: hidden;
-      user-select: none;
-    }
-    .thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .thumb-fav-circle {
-      position: absolute; top: 10px; right: 10px;
-      width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(12, 10, 24, 0.72);
-      backdrop-filter: blur(8px);
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(168, 85, 247, 0.22);
+      color: var(--text);
       border: 1px solid rgba(168, 85, 247, 0.45);
-      color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 0 14px rgba(0, 0, 0, 0.45);
-    }
-    .thumb-fav-circle.fav-on {
-      border-color: #f43f5e; color: #f43f5e;
-      box-shadow: 0 0 16px rgba(244, 63, 94, 0.45);
-    }
-
-    .yt-2x-pill {
-      position: absolute; bottom: 10px; right: 10px;
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px 10px; border-radius: 999px;
-      background: #ef4444; color: #fff;
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.3px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-    }
-
-    .card-body { padding: 14px 4px 4px; }
-    .card-title { font-size: 17px; font-weight: 800; line-height: 1.35; color: #fff; }
-    .card-desc { font-size: 12.5px; color: #cbd5e1; margin-top: 6px; line-height: 1.48; }
-
-    .card-pills-wrap {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
-      margin-top: 15px;
-    }
-
-    .pill-play-solid {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 9px 18px; border-radius: 999px; border: none;
-      background: linear-gradient(135deg, #c084fc, var(--accent));
-      color: #fff; font-family: inherit; font-size: 13px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
-    }
-
-    .pill-outline-glow {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 15px; border-radius: 999px;
-      border: 1.2px solid rgba(168, 85, 247, 0.55);
-      background: rgba(168, 85, 247, 0.06);
-      color: #f8fafc; font-family: inherit; font-size: 12.5px; font-weight: 600;
-      text-decoration: none; cursor: pointer; transition: 0.2s;
-    }
-    .pill-outline-glow.saved-state {
-      background: rgba(168, 85, 247, 0.24);
-      border-color: var(--accent);
-    }
-
-    /* Ambient & Request Glass Cards */
-    .glass-box {
-      background: linear-gradient(145deg, rgba(24, 18, 44, 0.8), rgba(10, 10, 20, 0.92));
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 22px; padding: 18px; margin-top: 22px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
-    }
-    .glass-box h3 {
-      font-size: 16px; font-weight: 700; margin-bottom: 4px;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .glass-box p.sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-
-    .amb-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 12px; font-size: 13px; font-weight: 500;
-    }
-    .amb-label { display: inline-flex; align-items: center; gap: 7px; min-width: 135px; }
-    .amb-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
-
-    .req-input {
-      width: 100%; padding: 11px 14px; border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(0, 0, 0, 0.35); color: #fff;
-      font-family: inherit; font-size: 13.5px; margin-bottom: 10px; outline: none;
-    }
-    .req-btn {
-      width: 100%; padding: 12px; border-radius: 13px; border: none;
-      background: linear-gradient(135deg, var(--accent), #7e22ce);
-      color: #fff; font-family: inherit; font-size: 14px; font-weight: 600;
-      cursor: pointer; box-shadow: 0 0 18px var(--accent-glow);
-    }
-
-    /* Mini Floating Player Bar */
-    .mini-bar {
-      position: fixed; bottom: 64px; left: 0; right: 0; z-index: 90;
-      background: rgba(16, 13, 30, 0.95);
-      backdrop-filter: blur(22px);
-      border-top: 1px solid rgba(168, 85, 247, 0.35);
       padding: 8px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.6);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
     }
-    .mini-left {
-      display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer;
-    }
-    .mini-left img {
-      width: 42px; height: 42px; border-radius: 10px; object-fit: cover;
-      border: 1px solid rgba(168, 85, 247, 0.45);
-    }
-    .mini-meta { min-width: 0; }
-    .mini-meta h4 {
-      font-size: 13.5px; font-weight: 700; white-space: nowrap;
-      overflow: hidden; text-overflow: ellipsis; color: #fff;
-    }
-    .mini-meta span { font-size: 11px; color: #c4b5fd; display: block; }
+    .btn:hover { background: rgba(168, 85, 247, 0.38); }
 
-    .mini-actions { display: flex; align-items: center; gap: 10px; }
-    .mini-icon-btn {
-      background: transparent; border: none; color: #fff;
-      width: 34px; height: 34px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      object-fit: cover;
+    }
+
+    main { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
       cursor: pointer;
     }
-        /* Fullscreen Player Modal */
-    .fp-modal {
-      position: fixed; inset: 0; z-index: 200;
-      background: radial-gradient(circle at top, #1b1136 0%, #07070d 75%);
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 14px 16px 24px;
-      transform: translateY(100%);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow-y: auto;
-    }
-    .fp-modal.open { transform: translateY(0); }
-
-    .fp-drag-area {
-      display: flex; flex-direction: column; align-items: center;
-      padding: 4px 0 12px; cursor: pointer; touch-action: pan-y;
-    }
-    .fp-drag-pill {
-      width: 46px; height: 5px; border-radius: 999px;
-      background: linear-gradient(90deg, #c084fc, var(--accent));
-      box-shadow: 0 0 14px var(--accent-glow);
-      margin-bottom: 10px;
-    }
-    .fp-top-label {
-      font-size: 11px; letter-spacing: 2px; font-weight: 700;
-      color: #cbd5e1; text-transform: uppercase;
+    .tab.active {
+      color: var(--text);
+      background: rgba(168, 85, 247, 0.25);
+      border-color: rgba(168, 85, 247, 0.5);
     }
 
-    .fp-glow-card {
-      width: 100%; max-width: 410px; margin: 0 auto;
-      background: linear-gradient(160deg, rgba(32, 20, 62, 0.72), rgba(11, 10, 22, 0.92));
-      border: 1.5px solid rgba(168, 85, 247, 0.55);
-      border-radius: 28px;
-      padding: 20px 18px 22px;
-      box-shadow: 0 0 38px rgba(168, 85, 247, 0.32), inset 0 0 28px rgba(168, 85, 247, 0.14);
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); }
+
+    .cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #14141d;
+    }
+
+    .song-title { font-weight: 600; font-size: 0.95rem; }
+    .song-artist { color: var(--muted); font-size: 0.8rem; }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 50%;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .icon-btn.liked { color: #f43f5e; }
+
+    .empty {
+      color: var(--muted);
+      padding: 28px;
       text-align: center;
+      border-radius: 16px;
+      grid-column: 1 / -1;
     }
 
-    .fp-art-wrap {
-      width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
-      margin-bottom: 16px;
-    }
-    .fp-art-wrap img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Animated Waveform Bars */
-    .waveform-bars {
-      display: flex; align-items: center; justify-content: center; gap: 4px;
-      height: 18px; margin-bottom: 12px;
-    }
-    .waveform-bars span {
-      width: 3.5px; height: 6px; border-radius: 999px;
-      background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);
-      transition: height 0.2s;
-    }
-    .waveform-bars.playing span { animation: wavePulse 0.9s infinite ease-in-out; }
-    .waveform-bars.playing span:nth-child(2) { animation-delay: 0.15s; }
-    .waveform-bars.playing span:nth-child(3) { animation-delay: 0.3s; }
-    .waveform-bars.playing span:nth-child(4) { animation-delay: 0.45s; }
-    .waveform-bars.playing span:nth-child(5) { animation-delay: 0.2s; }
-    .waveform-bars.playing span:nth-child(6) { animation-delay: 0.35s; }
-    .waveform-bars.playing span:nth-child(7) { animation-delay: 0.1s; }
-    @keyframes wavePulse {
-      0%, 100% { height: 5px; }
-      50% { height: 17px; }
+    .player {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .fp-title { font-size: 17px; font-weight: 800; line-height: 1.35; color: #fff; }
-    .fp-artist { font-size: 12.5px; color: #cbd5e1; margin-top: 4px; font-weight: 500; }
+    .now-playing { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .now-playing img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: #14141d; }
+    .now-meta { min-width: 0; }
+    .now-meta div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Action Pills Row */
-    .fp-pills-row {
-      display: flex; align-items: center; justify-content: center;
-      flex-wrap: wrap; gap: 8px; margin: 16px 0;
-    }
-    .fp-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 13px; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.05);
-      color: #fff; font-family: inherit; font-size: 12px; font-weight: 500;
-      text-decoration: none; cursor: pointer;
-    }
-    .fp-pill.active-pill {
-      border-color: var(--accent); background: rgba(168, 85, 247, 0.25); color: #f3e8ff;
-    }
-
-    /* Seek Bar */
-    .fp-seek-wrap { margin: 12px 0 6px; }
-    .fp-seek-wrap input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .fp-time-row {
-      display: flex; justify-content: space-between;
-      font-size: 11.5px; color: var(--muted); margin-top: 4px;
-    }
-
-    /* Main Transport Controls */
-    .fp-controls {
-      display: flex; align-items: center; justify-content: space-between;
-      max-width: 310px; margin: 16px auto;
-    }
-    .fp-ctrl-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e9d5ff; width: 40px; height: 40px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .fp-ctrl-btn.active-ctrl {
-      background: var(--accent); color: #fff; box-shadow: 0 0 15px var(--accent-glow);
-    }
-    .fp-play-big {
-      width: 62px; height: 62px; border-radius: 50%; border: none;
-      background: #ffffff; color: #090912;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 26px rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-    }
-
-    /* Volume Slider */
-    .fp-vol-box { margin-top: 10px; }
-    .fp-vol-label {
-      font-size: 12px; color: #cbd5e1; display: flex;
-      align-items: center; justify-content: center; gap: 6px; margin-bottom: 6px;
-    }
-    .fp-vol-box input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-
-    /* Lyrics Box inside Fullscreen */
-    .fp-lyrics-toggle {
-      margin-top: 14px; font-size: 12px; color: #c084fc;
-      background: transparent; border: none; cursor: pointer; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .fp-lyrics-panel {
-      display: none; margin-top: 12px; padding: 12px;
-      background: rgba(0, 0, 0, 0.35); border-radius: 14px;
-      font-size: 12.5px; line-height: 1.65; color: #e2e8f0;
-      white-space: pre-line; max-height: 150px; overflow-y: auto;
-    }
-
-    /* Save to Playlist Bottom Sheet Modal */
-    .sheet-backdrop {
-      position: fixed; inset: 0; z-index: 250;
-      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
-      display: none; align-items: flex-end; justify-content: center;
-    }
-    .sheet-backdrop.open { display: flex; }
-
-    .save-sheet {
-      width: 100%; max-width: 520px;
-      background: linear-gradient(180deg, #16122b 0%, #0b0a16 100%);
-      border-top: 1.5px solid rgba(168, 85, 247, 0.5);
-      border-radius: 26px 26px 0 0;
-      padding: 12px 18px 26px;
-      box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.8);
-      max-height: 78vh; display: flex; flex-direction: column;
-    }
-    .sheet-pill {
-      width: 42px; height: 4px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25); margin: 0 auto 14px;
-    }
-    .sheet-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .sheet-head h3 { font-size: 18px; font-weight: 800; color: #fff; }
-    .sheet-close {
-      background: rgba(255, 255, 255, 0.08); border: none; color: #fff;
-      width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .playlist-rows {
-      overflow-y: auto; flex: 1; margin-bottom: 14px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .pl-item-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 8px 10px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      cursor: pointer;
-    }
-    .pl-item-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .pl-item-left img {
-      width: 54px; height: 38px; border-radius: 9px; object-fit: cover;
-      background: #1e1b4b; border: 1px solid rgba(168, 85, 247, 0.35);
-    }
-    .pl-item-left h4 { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pl-item-left span { font-size: 11.5px; color: var(--muted); }
-
-    .new-pl-create-box {
-      display: none; gap: 8px; margin-bottom: 12px;
-    }
-    .new-pl-create-box input {
-      flex: 1; padding: 10px 13px; border-radius: 12px;
-      border: 1px solid var(--accent); background: rgba(0, 0, 0, 0.45);
-      color: #fff; font-family: inherit; font-size: 13.5px; outline: none;
-    }
-    .new-pl-create-box button {
-      padding: 10px 16px; border-radius: 12px; border: none;
-      background: var(--accent); color: #fff; font-weight: 700; cursor: pointer;
-    }
-
-    .btn-new-playlist {
-      width: 100%; padding: 12px; border-radius: 999px;
-      border: 1.2px solid rgba(168, 85, 247, 0.55);
-      background: rgba(168, 85, 247, 0.14); color: #fff;
-      font-family: inherit; font-size: 14px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      cursor: pointer;
-    }
-
-    /* Bottom Navigation Bar */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; height: 64px; z-index: 100;
-      background: rgba(10, 9, 20, 0.96); backdrop-filter: blur(22px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex; justify-content: space-around; align-items: center;
-    }
-    .bnav-btn {
-      background: transparent; border: none; color: #94a3b8;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-family: inherit; font-size: 11px; font-weight: 600;
-      cursor: pointer; flex: 1;
-    }
-    .bnav-pill {
-      width: 52px; height: 30px; border-radius: 999px;
-      display: flex; align-items: center; justify-content: center;
-      transition: 0.25s;
-    }
-    .bnav-btn.active { color: #ffffff; }
-    .bnav-btn.active .bnav-pill {
-      background: var(--accent);
-      box-shadow: 0 0 18px var(--accent-glow);
-    }
-    .bnav-icon-img {
-      width: var(--icon-size, 20px); height: var(--icon-size, 20px); object-fit: contain;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
-      background: rgba(20, 16, 40, 0.96); border: 1px solid var(--accent);
-      color: #fff; padding: 9px 18px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 600; z-index: 350;
-      opacity: 0; pointer-events: none; transition: 0.25s;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65); white-space: nowrap;
-    }
-    .toast.show { opacity: 1; }
+    .player-controls { display: flex; align-items: center; gap: 8px; }
+    audio { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
-  <div id="toastNotif" class="toast"></div>
-
-  <!-- Top Navigation -->
-  <header class="top-nav">
-    <div class="brand-left">
-      <img id="topLogoImg" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23a855f7'/></svg>" alt="Logo">
-      <span id="topBrandName">R LOFI 01</span>
+  <header class="glass">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span>R LOFI 01</span>
     </div>
-    <a id="topYtBtn" href="https://youtube.com/@rlofi01?si=p4i9ZYVoa45vNk4G" target="_blank" class="yt-pill-top">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      YouTube
-    </a>
+
+    <div class="auth-area">
+      <button id="loginBtn" class="btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <polyline points="10 17 15 12 10 7"></polyline>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+        Sign in with Google
+      </button>
+
+      <div id="userBox" class="auth-area hidden">
+        <img id="userAvatar" class="avatar" src="" alt="User" />
+        <button id="logoutBtn" class="btn">Sign out</button>
+      </div>
+    </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="heroBanner" class="hero-section">
-    <img id="avatarImg" class="hero-avatar" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23a855f7'/></svg>" alt="Avatar">
-    <h1 id="siteTitle" class="hero-title">R LOFI 01</h1>
-    <p id="siteTagline" class="hero-tagline">LISTEN • RELAX • FEEL • REMEMBER</p>
-    <p id="siteBio" class="hero-bio">Original Music | Romantic | Sad | Lofi</p>
-    <div class="hero-btns">
-      <button onclick="playOrToggleFromCard(0)" class="btn-glow-primary">
-        Listen Now
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <a id="heroYtBtn" href="https://youtube.com/@rlofi01?si=p4i9ZYVoa45vNk4G" target="_blank" class="btn-glow-yt">YouTube Channel</a>
-    </div>
-  </section>
-
-  <!-- Main Content -->
-  <div class="container">
-    <div class="section-head">
-      <h2>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        <span id="mainSectionTitle">Latest Releases</span>
-      </h2>
-      <p>Filter by mood • Thumbnail par 2x tap karke YouTube video dekhein</p>
+  <main>
+    <div class="tabs">
+      <div class="tab glass active" data-tab="all">All Songs</div>
+      <div class="tab glass" data-tab="favorites">Favorites</div>
+      <div class="tab glass" data-tab="history">History</div>
     </div>
 
-    <div id="searchWrapper" class="search-box">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="searchInput" placeholder="Search songs, mood or lyrics...">
+    <section id="songGrid" class="grid"></section>
+  </main>
+
+  <footer class="player glass">
+    <div class="now-playing">
+      <img id="playerCover" src="" alt="" />
+      <div class="now-meta">
+        <div id="playerTitle" class="song-title">Nothing playing</div>
+        <div id="playerArtist" class="song-artist">Select a track</div>
+      </div>
     </div>
 
-    <div class="mood-bar">
-      <button class="pill-btn active" data-mood="all" onclick="filterMood('all', this)">All Songs</button>
-      <button class="pill-btn" data-mood="Romantic" onclick="filterMood('Romantic', this)">Romantic</button>
-      <button class="pill-btn" data-mood="Sad" onclick="filterMood('Sad', this)">Sad</button>
-      <button class="pill-btn" data-mood="Lofi" onclick="filterMood('Lofi', this)">Lofi</button>
-      <button class="pill-btn" data-mood="favorites" onclick="filterMood('favorites', this)">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        Favorites
+    <div class="player-controls">
+      <button id="playPauseBtn" class="icon-btn" aria-label="Play or Pause">
+        <svg id="playIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg id="pauseIcon" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
       </button>
     </div>
 
-    <!-- Custom Library Folders View -->
-    <div id="libraryFoldersView" class="library-view">
-      <div class="lib-header">
-        <h3>My Playlists</h3>
-        <button class="pill-outline-glow" onclick="openSaveModal(allSongs[currentIndex]?.id || '')">+ New Playlist</button>
-      </div>
-      <div id="folderGridContainer" class="folder-grid"></div>
-    </div>
+    <audio id="audio"></audio>
+  </footer>
 
-    <div id="tracksList" class="tracks-grid"></div>
-
-    <!-- Ambient Sound Studio (Zero Emojis, Clean SVG Icons) -->
-    <section id="ambientSection" class="glass-box">
-      <h3>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-        Ambient Sound Studio
-      </h3>
-      <p class="sub">Mix rain & thunder, vinyl crackle & night ambience in seamless loop.</p>
-      <div class="amb-row">
-        <span class="amb-label">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
-          Rain & Thunder
-        </span>
-        <input type="range" id="ambientRain" min="0" max="100" value="0">
-      </div>
-      <div class="amb-row">
-        <span class="amb-label">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
-          Vinyl Crackle
-        </span>
-        <input type="range" id="ambientVinyl" min="0" max="100" value="0">
-      </div>
-      <div class="amb-row" style="margin-bottom:0;">
-        <span class="amb-label">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          Night Ambience
-        </span>
-        <input type="range" id="ambientNight" min="0" max="100" value="0">
-      </div>
-    </section>
-
-    <!-- Song Request Box -->
-    <section id="requestBoxSection" class="glass-box">
-      <h3>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        Request a Song / Vibe
-      </h3>
-      <p class="sub">Apni pasand ka song ya mood suggest karein.</p>
-      <form id="requestForm">
-        <input type="text" id="reqName" class="req-input" placeholder="Your Name" required>
-        <input type="text" id="reqVibe" class="req-input" placeholder="Song idea or mood..." required>
-        <button type="submit" class="req-btn">Send Request</button>
-      </form>
-    </section>
-  </div>
-
-  <!-- Mini Floating Bar -->
-  <div id="miniBar" class="mini-bar">
-    <div class="mini-left" onclick="openFullPlayer()">
-      <img id="songCover" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231e1b4b'/></svg>" alt="Cover">
-      <div class="mini-meta">
-        <h4 id="songTitle">No song selected</h4>
-        <span id="songMood">Tap to open Full Player • R LOFI 01</span>
-      </div>
-    </div>
-    <div class="mini-actions">
-      <button id="playBtn" class="mini-icon-btn" onclick="togglePlay()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <button id="nextBtn" class="mini-icon-btn">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-      </button>
-      <button class="mini-icon-btn" onclick="stopAndResetMini()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Fullscreen Player Modal -->
-  <div id="fullPlayerModal" class="fp-modal">
-    <div id="fpDragZone" class="fp-drag-area" onclick="closeFullPlayer()">
-      <div class="fp-drag-pill"></div>
-      <div class="fp-top-label">NOW PLAYING • R LOFI 01</div>
-    </div>
-
-    <div id="fpSwipeCard" class="fp-glow-card">
-      <div class="fp-art-wrap">
-        <img id="fpCoverImg" src="" alt="Cover">
-      </div>
-
-      <div id="fpWaveform" class="waveform-bars">
-        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
-
-      <div id="fpSongTitle" class="fp-title">Select a song</div>
-      <div class="fp-artist">R LOFI 01</div>
-
-      <div class="fp-pills-row">
-        <button id="fpFavBtn" class="fp-pill" onclick="toggleCurrentFav()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        </button>
-        <button id="fpSaveBtn" class="fp-pill" onclick="openSaveModal(allSongs[currentIndex]?.id)">+ Save</button>
-        <button class="fp-pill" onclick="shareCurrentSong()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          Share
-        </button>
-        <a id="fpDownloadBtn" href="#" download class="fp-pill">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-          Download
-        </a>
-        <button id="fpSleepBtn" class="fp-pill" onclick="cycleSleepTimer()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          Sleep
-        </button>
-      </div>
-
-      <div class="fp-seek-wrap">
-        <input type="range" id="progressBar" value="0" min="0" max="100">
-        <div class="fp-time-row">
-          <span id="currentTime">0:00</span>
-          <span id="totalDuration">0:00</span>
-        </div>
-      </div>
-
-      <div class="fp-controls">
-        <button id="randomBtn" class="fp-ctrl-btn" title="Shuffle">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-        </button>
-                <button id="prevBtn" class="fp-ctrl-btn" title="Previous">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-        </button>
-        <button id="fpPlayBigBtn" class="fp-play-big" onclick="togglePlay()">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <button id="fpNextBtn" class="fp-ctrl-btn" onclick="document.getElementById('nextBtn').click()" title="Next">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-        </button>
-        <button id="loopBtn" class="fp-ctrl-btn" onclick="toggleLoop()" title="Repeat">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-        </button>
-      </div>
-
-      <div class="fp-vol-box">
-        <div class="fp-vol-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          Volume
-        </div>
-        <input type="range" id="volumeBar" min="0" max="100" value="100">
-      </div>
-
-      <button class="fp-lyrics-toggle" onclick="toggleLyricsPanel()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Show / Hide Lyrics
-      </button>
-      <div id="fpLyricsBox" class="fp-lyrics-panel">Lyrics not added yet.</div>
-    </div>
-    <div></div>
-  </div>
-
-  <!-- Save to Playlist Bottom Sheet -->
-  <div id="saveSheetBackdrop" class="sheet-backdrop" onclick="if(event.target===this) closeSaveModal()">
-    <div class="save-sheet">
-      <div class="sheet-pill"></div>
-      <div class="sheet-head">
-        <h3>Save to...</h3>
-        <button class="sheet-close" onclick="closeSaveModal()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <div id="playlistSheetList" class="playlist-rows"></div>
-
-      <div id="newPlaylistForm" class="new-pl-create-box">
-        <input type="text" id="newPlaylistInput" placeholder="Enter playlist folder name...">
-        <button onclick="createNewPlaylistFolder()">Create</button>
-      </div>
-
-      <button class="btn-new-playlist" onclick="toggleNewPlaylistInput()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        New playlist
-      </button>
-    </div>
-  </div>
-
-  <!-- Bottom Navigation Bar -->
-  <nav class="bottom-nav">
-    <button id="navHome" class="bnav-btn active" onclick="switchBottomTab('home')">
-      <div id="pillHome" class="bnav-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-      </div>
-      <span>Home</span>
-    </button>
-    <button id="navSearch" class="bnav-btn" onclick="switchBottomTab('search')">
-      <div id="pillSearch" class="bnav-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      </div>
-      <span>Search</span>
-    </button>
-    <button id="navLibrary" class="bnav-btn" onclick="switchBottomTab('library')">
-      <div id="pillLibrary" class="bnav-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-      </div>
-      <span>Library</span>
-    </button>
-  </nav>
-
-  <script src="app.js?v=4"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
-
