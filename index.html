@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>R LOFI 01</title>
+  <link id="siteFavicon" rel="icon" type="image/png" href="" />
   <style>
     :root {
       --bg: #08080c;
@@ -37,7 +38,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 20px;
+      padding: 12px 18px;
+      gap: 10px;
     }
 
     .brand {
@@ -45,26 +47,42 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0.5px;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      min-width: 0;
     }
 
-    .auth-area { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      background: #14141d;
+    }
+
+    .auth-area { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       background: rgba(168, 85, 247, 0.22);
       color: var(--text);
       border: 1px solid rgba(168, 85, 247, 0.45);
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: 0.2s;
+      white-space: nowrap;
     }
     .btn:hover { background: rgba(168, 85, 247, 0.38); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--glass-border);
+    }
     .btn-danger {
       background: rgba(244, 63, 94, 0.18);
       border-color: rgba(244, 63, 94, 0.45);
@@ -74,14 +92,53 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--glass-border);
+      border: 2px solid var(--accent);
       object-fit: cover;
+      background: #14141d;
     }
 
-    main { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+    main { max-width: 960px; margin: 16px auto; padding: 0 16px; }
+
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid var(--glass-border);
+      background: #12101c;
+    }
+    .hero-banner img.banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 8, 12, 0.94), rgba(8, 8, 12, 0.22));
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      gap: 12px;
+    }
+    .hero-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: #14141d;
+      flex-shrink: 0;
+    }
+    .hero-text h1 { font-size: 1.25rem; font-weight: 700; }
+    .hero-text p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
 
     .tabs { display: flex; gap: 10px; margin-bottom: 18px; overflow-x: auto; }
-    .tab { padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+    .tab { padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; color: var(--muted); cursor: pointer; white-space: nowrap; }
     .tab.active { color: var(--text); background: rgba(168, 85, 247, 0.25); border-color: rgba(168, 85, 247, 0.5); }
 
     .grid {
@@ -131,9 +188,9 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(6px);
-      z-index: 50;
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -141,15 +198,36 @@
     }
     .modal {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
       border-radius: 20px;
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      background: rgba(20, 18, 30, 0.92);
+      gap: 14px;
+      background: rgba(18, 16, 28, 0.95);
     }
     .modal-header { display: flex; justify-content: space-between; align-items: center; }
+    .modal-tabs { display: flex; gap: 8px; }
+    .modal-tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--muted);
+    }
+    .modal-tab.active {
+      color: var(--text);
+      background: rgba(168, 85, 247, 0.25);
+      border-color: rgba(168, 85, 247, 0.55);
+    }
+
+    .form-stack { display: flex; flex-direction: column; gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-size: 0.82rem; color: var(--muted); }
     .field input {
@@ -163,12 +241,29 @@
     }
     .field input:focus { border-color: var(--accent); }
 
+    /* Sleep Timer Popover */
+    .timer-menu {
+      position: fixed;
+      bottom: 76px;
+      right: 16px;
+      z-index: 45;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 170px;
+      background: rgba(18, 16, 28, 0.95);
+    }
+    .timer-menu button { justify-content: flex-start; border-radius: 10px; }
+
     /* YouTube Floating Box */
     .yt-box {
       position: fixed;
       bottom: 80px;
-      right: 16px;
+      left: 16px;
       width: 300px;
+      max-width: calc(100vw - 32px);
       border-radius: 14px;
       overflow: hidden;
       z-index: 40;
@@ -179,27 +274,38 @@
       align-items: center;
       padding: 6px 10px;
       font-size: 0.8rem;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.65);
     }
     .yt-box iframe { width: 100%; height: 170px; border: none; display: block; }
 
+    /* Bottom Player */
     .player {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 30;
-      padding: 12px 18px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .now-playing { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .now-playing img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: #14141d; }
+    .now-playing img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: #14141d; flex-shrink: 0; }
     .now-meta { min-width: 0; }
     .now-meta div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .player-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .timer-badge {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.16);
+    }
 
     audio { display: none; }
     .hidden { display: none !important; }
@@ -208,27 +314,33 @@
 <body>
   <header class="glass">
     <div class="brand">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18V5l12-2v13"></path>
-        <circle cx="6" cy="18" r="3"></circle>
-        <circle cx="18" cy="16" r="3"></circle>
-      </svg>
-      <span>R LOFI 01</span>
+      <img id="headerLogo" src="" alt="Logo" class="brand-logo" />
+      <span id="headerTitle">R LOFI 01</span>
     </div>
 
     <div class="auth-area">
-      <button id="adminBtn" class="btn hidden">+ Add Song</button>
-
+      <button id="adminBtn" class="btn hidden">Admin Panel</button>
       <button id="loginBtn" class="btn">Sign in</button>
-
       <div id="userBox" class="auth-area hidden">
-        <img id="userAvatar" class="avatar" src="" alt="User" />
-        <button id="logoutBtn" class="btn">Sign out</button>
+        <img id="userAvatar" class="avatar" src="" alt="Profile" title="Signed in" />
+        <button id="logoutBtn" class="btn btn-ghost">Sign out</button>
       </div>
     </div>
   </header>
 
   <main>
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <img id="heroBannerImg" class="banner-img" src="" alt="Banner" />
+      <div class="hero-overlay">
+        <img id="heroLogoImg" class="hero-logo" src="" alt="Logo" />
+        <div class="hero-text">
+          <h1 id="heroTitle">R LOFI 01</h1>
+          <p id="heroBio">Original Songs, Lofi Music &amp; Romantic Vibes</p>
+        </div>
+      </div>
+    </section>
+
     <div class="tabs">
       <div class="tab glass active" data-tab="all">All Songs</div>
       <div class="tab glass" data-tab="favorites">Favorites</div>
@@ -240,39 +352,73 @@
 
   <!-- Admin Panel Modal -->
   <div id="adminModal" class="modal-backdrop hidden">
-    <form id="songForm" class="modal glass">
+    <div class="modal glass">
       <div class="modal-header">
-        <h3>Admin Panel — Add Song</h3>
+        <h3>Admin Panel</h3>
         <button type="button" id="closeModalBtn" class="icon-btn">✕</button>
       </div>
 
-      <div class="field">
-        <label>গানের নাম (Song Title) *</label>
-        <input id="songTitleInput" type="text" placeholder="যেমন: Ishq Ka Aakhri Safar" required />
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab active" data-admin-tab="song">Add Song</button>
+        <button type="button" class="modal-tab" data-admin-tab="site">Banner &amp; Logo</button>
       </div>
 
-      <div class="field">
-        <label>আর্টিস্ট / চ্যানেল (Artist)</label>
-        <input id="songArtistInput" type="text" placeholder="R LOFI 01" value="R LOFI 01" />
-      </div>
+      <!-- Add Song Form -->
+      <form id="songForm" class="form-stack">
+        <div class="field">
+          <label>গানের নাম (Song Title) *</label>
+          <input id="songTitleInput" type="text" placeholder="যেমন: Ishq Ka Aakhri Safar" required />
+        </div>
+        <div class="field">
+          <label>আর্টিস্ট / চ্যানেল (Artist)</label>
+          <input id="songArtistInput" type="text" placeholder="R LOFI 01" value="R LOFI 01" />
+        </div>
+        <div class="field">
+          <label>গানের ছবির লিংক (Cover Image URL)</label>
+          <input id="songCoverInput" type="url" placeholder="https://... (ফাঁকা রাখলে YouTube থাম্বনেইল নেবে)" />
+        </div>
+        <div class="field">
+          <label>YouTube লিংক (ঐচ্ছিক)</label>
+          <input id="songYoutubeInput" type="url" placeholder="https://youtu.be/... বা youtube.com/watch?v=..." />
+        </div>
+        <div class="field">
+          <label>অডিও ফাইলের লিংক MP3/M4A (ঐচ্ছিক)</label>
+          <input id="songAudioInput" type="url" placeholder="https://.../song.m4a" />
+        </div>
+        <button type="submit" id="saveSongBtn" class="btn" style="padding:10px;">Save &amp; Publish Song</button>
+      </form>
 
-      <div class="field">
-        <label>গানের ছবির লিংক (Cover Image URL)</label>
-        <input id="songCoverInput" type="url" placeholder="https://.../thumb.jpg (ফাঁকা রাখলে YouTube থাম্বনেইল নেবে)" />
-      </div>
+      <!-- Site Branding Form -->
+      <form id="siteForm" class="form-stack hidden">
+        <div class="field">
+          <label>চ্যানেলের নাম (Site Title)</label>
+          <input id="siteTitleInput" type="text" placeholder="R LOFI 01" required />
+        </div>
+        <div class="field">
+          <label>বায়ো / ট্যাগলাইন (Bio)</label>
+          <input id="siteBioInput" type="text" placeholder="Original Songs, Lofi Music & Romantic Vibes" />
+        </div>
+        <div class="field">
+          <label>ব্যানার ছবির লিংক (Banner URL)</label>
+          <input id="siteBannerInput" type="url" placeholder="https://.../banner.png" />
+        </div>
+        <div class="field">
+          <label>লোগো ছবির লিংক (Logo URL)</label>
+          <input id="siteLogoInput" type="url" placeholder="https://.../logo.png" />
+        </div>
+        <button type="submit" id="saveSiteBtn" class="btn" style="padding:10px;">Update Site Info</button>
+      </form>
+    </div>
+  </div>
 
-      <div class="field">
-        <label>YouTube লিংক (ঐচ্ছিক)</label>
-        <input id="songYoutubeInput" type="url" placeholder="https://youtu.be/... বা youtube.com/watch?v=..." />
-      </div>
-
-      <div class="field">
-        <label>অডিও ফাইলের লিংক MP3/M4A (ঐচ্ছিক)</label>
-        <input id="songAudioInput" type="url" placeholder="https://.../song.m4a" />
-      </div>
-
-      <button type="submit" id="saveSongBtn" class="btn" style="justify-content:center; padding:10px;">Save & Publish Song</button>
-    </form>
+  <!-- Sleep Timer Menu -->
+  <div id="timerMenu" class="timer-menu glass hidden">
+    <div style="font-size:0.8rem; color:var(--muted); margin-bottom:2px;">Sleep Timer</div>
+    <button type="button" class="btn btn-ghost" data-min="15">15 Minutes</button>
+    <button type="button" class="btn btn-ghost" data-min="30">30 Minutes</button>
+    <button type="button" class="btn btn-ghost" data-min="45">45 Minutes</button>
+    <button type="button" class="btn btn-ghost" data-min="60">60 Minutes</button>
+    <button type="button" class="btn btn-danger" data-min="0">Off</button>
   </div>
 
   <!-- YouTube Player -->
@@ -284,9 +430,10 @@
     <iframe id="ytFrame" allow="autoplay; encrypted-media" allowfullscreen></iframe>
   </div>
 
+  <!-- Bottom Player -->
   <footer class="player glass">
     <div class="now-playing">
-      <img id="playerCover" src="" alt="" />
+      <img id="playerCover" src="" alt="Cover" />
       <div class="now-meta">
         <div id="playerTitle" class="song-title">Nothing playing</div>
         <div id="playerArtist" class="song-artist">Select a track</div>
@@ -294,6 +441,14 @@
     </div>
 
     <div class="player-controls">
+      <span id="timerBadge" class="timer-badge hidden"></span>
+      <button id="timerBtn" class="icon-btn" title="Sleep Timer" aria-label="Sleep Timer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 15"></polyline>
+        </svg>
+      </button>
+
       <button id="playPauseBtn" class="icon-btn" aria-label="Play or Pause">
         <svg id="playIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
           <polygon points="5 3 19 12 5 21 5 3"></polygon>
@@ -311,3 +466,4 @@
   <script type="module" src="./app.js"></script>
 </body>
 </html>
+
